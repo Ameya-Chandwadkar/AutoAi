@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently --names \"VITE,FLASK\" --prefix-colors \"cyan,magenta\" \"npm run dev:vite\" \"npm run dev:flask\"",
+    "dev:vite": "vite",
+    "dev:flask": "powershell -Command \"$env:PYTHONUTF8=1; Set-Location 'd:\\Ameya\\merged_Autoai\\Car-Dashboard\\autoai'; python app.py\"",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -18,6 +20,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^9.2.1",
     "vite": "^5.0.0"
   }
 }

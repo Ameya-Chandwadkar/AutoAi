@@ -12,6 +12,8 @@ import Dashboard from './pages/Dashboard.jsx';
 import Documents from './pages/Documents.jsx';
 import Maintenance from './pages/Maintenance.jsx';
 import Reminders from './pages/Reminders.jsx';
+import CarAssistant from './pages/CarAssistant.jsx';
+import FaqChatbot from './pages/FaqChatbot.jsx';
 
 function App() {
     return (
@@ -48,6 +50,18 @@ function App() {
                         <ProtectedRoute>
                             <Navbar />
                             <Reminders />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/car-assistant" element={
+                        <ProtectedRoute>
+                            <Navbar />
+                            <CarAssistant />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/faq-chatbot" element={
+                        <ProtectedRoute>
+                            <Navbar />
+                            <FaqChatbot />
                         </ProtectedRoute>
                     } />
                 </Routes>

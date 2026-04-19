@@ -21,6 +21,8 @@ const Navbar = () => {
                 <Link to="/documents">Vault</Link>
                 <Link to="/maintenance">Logs</Link>
                 <Link to="/reminders">Alerts</Link>
+                <Link to="/car-assistant">AI Advisor</Link>
+                <Link to="/faq-chatbot">FAQ Bot</Link>
                 <button onClick={handleLogout} className="logout-btn">Logout</button>
             </div>
         </nav>
