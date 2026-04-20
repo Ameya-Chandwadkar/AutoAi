@@ -33,9 +33,42 @@ const features = [
     },
 ];
 
+const aiFeatures = [
+    {
+        tag: 'KNN ML MODEL',
+        title: 'CAR ASSISTANT AI',
+        sub: 'Find your perfect car match',
+        desc: 'Input your budget, city, fuel preference, use-case, and desired features. Our KNN-powered ML model analyses 90+ Indian cars across 32 parameters to rank and recommend your ideal vehicle.',
+        icon: '🤖',
+        stats: [
+            { value: '90+', label: 'Cars analysed' },
+            { value: '32', label: 'Features tracked' },
+            { value: 'KNN', label: 'Algorithm' },
+        ],
+        pills: ['Budget Range', 'Fuel Type', 'Segment', 'Safety Rating', 'ADAS', 'City Roads'],
+        accent: '#e8f04a',
+        path: '/car-assistant',
+    },
+    {
+        tag: 'AI CHATBOT',
+        title: 'FAQ CHATBOT',
+        sub: 'Instant answers, anytime',
+        desc: 'Ask anything about your vehicle — engine oil, tyre pressure, ADAS systems, insurance tips, EMI calculations, or EV range. Your always-online AI car expert.',
+        icon: '💬',
+        stats: [
+            { value: '24/7', label: 'Always online' },
+            { value: '∞', label: 'Questions answered' },
+            { value: 'NLP', label: 'Powered by' },
+        ],
+        pills: ['Maintenance', 'Insurance', 'Tyres', 'ADAS', 'EMI', 'EV Range'],
+        accent: '#4af0c8',
+        path: '/faq-chatbot',
+    },
+];
+
 const stats = [
-    { value: '5', label: 'Vehicle types supported' },
-    { value: '6', label: 'Service categories' },
+    { value: '90+', label: 'Cars in AI database' },
+    { value: '32', label: 'AI analysis features' },
     { value: '5', label: 'Document types stored' },
     { value: '∞', label: 'Vehicles per account' },
 ];
@@ -75,10 +108,14 @@ const Landing = () => {
                 <div className="land-hero-bg">
                     <div className="land-hero-grid"></div>
                     <div className="land-hero-glow"></div>
+                    <div className="land-speed-lines"></div>
                 </div>
 
                 <div className="land-hero-content" ref={heroRef}>
-                    <div className="land-eyebrow">Vehicle Management Platform</div>
+                    <div className="land-eyebrow">
+                        <span className="land-eyebrow-dot"></span>
+                        AI-Powered Vehicle Management Platform
+                    </div>
                     <h1 className="land-hero-title">
                         <span className="land-title-outline">YOUR</span>
                         <span className="land-title-solid"> VEHICLES.</span>
@@ -87,9 +124,14 @@ const Landing = () => {
                         <span className="land-title-solid"> RULES.</span>
                     </h1>
                     <p className="land-hero-sub">
-                        One dashboard to own, track, and manage every vehicle<br />
-                        you've ever driven — documents, services, alerts and all.
+                        One AI-powered dashboard to own, track, and manage every vehicle
+                        you've ever driven — with smart recommendations and instant answers.
                     </p>
+                    <div className="land-hero-badges">
+                        <span className="land-hero-badge">🤖 KNN Car Recommender</span>
+                        <span className="land-hero-badge">💬 AI FAQ Chatbot</span>
+                        <span className="land-hero-badge">⚡ Real-time Alerts</span>
+                    </div>
                     <div className="land-hero-cta">
                         <button className="land-btn-hero" onClick={() => navigate('/register')}>
                             Start for free
@@ -115,6 +157,60 @@ const Landing = () => {
                         <span className="land-stat-label">{s.label}</span>
                     </div>
                 ))}
+            </section>
+
+            {/* ── AI FEATURES ── */}
+            <section className="land-ai-section">
+                <div className="land-ai-section-inner">
+                    <div className="land-section-header">
+                        <div className="land-section-tag">POWERED BY AI</div>
+                        <h2 className="land-section-title">Intelligent features<br />built for drivers</h2>
+                        <p className="land-ai-section-sub">
+                            VahanSathi combines vehicle management with powerful AI tools
+                            to help you buy smarter and drive worry-free.
+                        </p>
+                    </div>
+
+                    <div className="land-ai-cards">
+                        {aiFeatures.map((ai, i) => (
+                            <div key={i} className="land-ai-card" style={{ '--ai-accent': ai.accent }}>
+                                <div className="land-ai-card-header">
+                                    <div className="land-ai-tag">{ai.tag}</div>
+                                    <div className="land-ai-icon">{ai.icon}</div>
+                                </div>
+
+                                <h3 className="land-ai-title">{ai.title}</h3>
+                                <p className="land-ai-sub">{ai.sub}</p>
+                                <p className="land-ai-desc">{ai.desc}</p>
+
+                                <div className="land-ai-stats-row">
+                                    {ai.stats.map((s, j) => (
+                                        <div key={j} className="land-ai-stat">
+                                            <div className="land-ai-stat-val">{s.value}</div>
+                                            <div className="land-ai-stat-lbl">{s.label}</div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="land-ai-pills">
+                                    {ai.pills.map((p, j) => (
+                                        <span key={j} className="land-ai-pill">{p}</span>
+                                    ))}
+                                </div>
+
+                                <button
+                                    className="land-ai-cta-btn"
+                                    onClick={() => navigate('/register')}
+                                >
+                                    Try it free
+                                    <span className="land-btn-arrow">→</span>
+                                </button>
+
+                                <div className="land-ai-card-glow"></div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </section>
 
             {/* ── FEATURES ── */}
@@ -144,7 +240,7 @@ const Landing = () => {
                 <div className="land-marquee">
                     {Array(3).fill(null).map((_, i) => (
                         <span key={i} className="land-marquee-inner">
-                            GARAGE&nbsp;&nbsp;/&nbsp;&nbsp;VAULT&nbsp;&nbsp;/&nbsp;&nbsp;SERVICE LOGS&nbsp;&nbsp;/&nbsp;&nbsp;ALERTS&nbsp;&nbsp;/&nbsp;&nbsp;
+                            GARAGE&nbsp;&nbsp;/&nbsp;&nbsp;VAULT&nbsp;&nbsp;/&nbsp;&nbsp;SERVICE LOGS&nbsp;&nbsp;/&nbsp;&nbsp;ALERTS&nbsp;&nbsp;/&nbsp;&nbsp;AI RECOMMENDER&nbsp;&nbsp;/&nbsp;&nbsp;FAQ CHATBOT&nbsp;&nbsp;/&nbsp;&nbsp;
                         </span>
                     ))}
                 </div>
@@ -173,9 +269,29 @@ const Landing = () => {
                     <div className="land-step">
                         <div className="land-step-num">3</div>
                         <div className="land-step-line"></div>
-                        <h4 className="land-step-title">Track everything</h4>
-                        <p className="land-step-desc">Upload documents, log services, set reminders. Stay ahead of every deadline.</p>
+                        <h4 className="land-step-title">Let AI do the rest</h4>
+                        <p className="land-step-desc">Get AI-powered car recommendations, instant chatbot answers, and smart deadline alerts.</p>
                     </div>
+                </div>
+            </section>
+
+            {/* ── AI TEASER BAND ── */}
+            <section className="land-ai-teaser">
+                <div className="land-ai-teaser-bg"></div>
+                <div className="land-ai-teaser-content">
+                    <div className="land-ai-teaser-icon">🤖</div>
+                    <div className="land-ai-teaser-text">
+                        <div className="land-section-tag">AI CAR CONFIGURATOR</div>
+                        <h2 className="land-ai-teaser-title">Not sure which car to buy?</h2>
+                        <p className="land-ai-teaser-desc">
+                            Tell our KNN model your budget, city, and priorities — it analyses 90+ Indian cars
+                            across safety, mileage, ADAS, price and more to give you a personalised ranked shortlist.
+                        </p>
+                    </div>
+                    <button className="land-btn-hero" onClick={() => navigate('/register')}>
+                        Find my car
+                        <span className="land-btn-arrow">→</span>
+                    </button>
                 </div>
             </section>
 
@@ -184,7 +300,7 @@ const Landing = () => {
                 <div className="land-cta-band-bg"></div>
                 <div className="land-cta-band-content">
                     <h2 className="land-cta-title">READY TO TAKE<br />CONTROL?</h2>
-                    <p className="land-cta-desc">Join thousands of vehicle owners who stopped losing track of renewals, services, and documents.</p>
+                    <p className="land-cta-desc">Join thousands of vehicle owners who use AI to buy smarter, manage records, and never miss a renewal.</p>
                     <div className="land-hero-cta">
                         <button className="land-btn-hero" onClick={() => navigate('/register')}>
                             Create free account
@@ -200,6 +316,7 @@ const Landing = () => {
             {/* ── FOOTER ── */}
             <footer className="land-footer">
                 <div className="land-footer-logo">VAHANSATHI</div>
+                <p className="land-footer-tagline">AI-Powered · Document Vault · Smart Alerts</p>
                 <p className="land-footer-copy">© {new Date().getFullYear()} Vahansathi. Built for India's roads.</p>
             </footer>
         </div>
